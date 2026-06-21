@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VibeCut AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        background-color: #1e1e1e; /* Premiere Pro Dark Grey */
+        color: #e0e0e0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        overflow: hidden; /* App-like feel */
+      }
+      /* Custom Scrollbar for panels */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #121212;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #3a3a3a;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #505050;
+      }
+      /* Guided-step "next action" glow — pulses the ring/border without fading content.
+         Used by the manual copy-paste shorts flow to show which step is next. */
+      @keyframes step-glow {
+        0%, 100% { box-shadow: 0 0 0 1px rgba(192,132,252,0.5), 0 0 8px 0 rgba(192,132,252,0.25); }
+        50%      { box-shadow: 0 0 0 2px rgba(192,132,252,0.95), 0 0 16px 2px rgba(192,132,252,0.55); }
+      }
+      .step-active { animation: step-glow 1.6s ease-in-out infinite; }
+      @keyframes step-glow-warn {
+        0%, 100% { box-shadow: 0 0 0 1px rgba(250,204,21,0.5), 0 0 8px 0 rgba(250,204,21,0.25); }
+        50%      { box-shadow: 0 0 0 2px rgba(250,204,21,0.95), 0 0 16px 2px rgba(250,204,21,0.55); }
+      }
+      .step-active-warn { animation: step-glow-warn 1.6s ease-in-out infinite; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
